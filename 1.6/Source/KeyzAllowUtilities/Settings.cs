@@ -30,6 +30,7 @@ public class Settings : ModSettings
 
     public int MaxSelect = 300;
     public bool DisableHaulUrgently = false;
+    public bool HideHaulUrgentlyWorkType = false;
     public bool DisableNoHauling = false;
     public bool DisableClaimAll = false;
     public bool DisableFinishOff = false;
@@ -74,9 +75,26 @@ public class Settings : ModSettings
     /// </summary>
     public bool FinishOffDesignationsDisabled => DisableFinishOff || DisableFinishOffWorkType;
 
+    /// <summary>
+    /// True when the Haul+ column shows in the work tab. Hiding the column does not turn Haul
+    /// Urgently off: the game schedules work by priority and never looks at visibility.
+    /// The setting has no UI on 1.6, and both versions share one config file, so 1.6 ignores it.
+    /// </summary>
+    public bool HaulUrgentlyColumnVisible
+    {
+        get
+        {
+#if NET10_0_OR_GREATER
+            if (HideHaulUrgentlyWorkType) return false;
+#endif
+            return !DisableHaulUrgently;
+        }
+    }
+
     public void DoWindowContents(Rect wrect)
     {
         bool prevHaulUrgently = DisableHaulUrgently;
+        bool prevHideHaulUrgently = HideHaulUrgentlyWorkType;
         bool prevFinishOff = DisableFinishOff;
         bool prevFinishOffWorkType = DisableFinishOffWorkType;
         bool prevHarvest = DisableHarvest;
@@ -128,6 +146,17 @@ public class Settings : ModSettings
             options.Label("KAU_Section_Hauling".Translate());
             Text.Font = orig;
             options.CheckboxLabeled("KAU_ToggleHaulUrgently".Translate(), ref DisableHaulUrgently);
+#if NET10_0_OR_GREATER
+            if (!DisableHaulUrgently)
+            {
+                options.Indent();
+                options.ColumnWidth -= Listing.ColumnSpacing;
+                options.CheckboxLabeled("KAU_HideHaulUrgentlyWorkType".Translate(), ref HideHaulUrgentlyWorkType,
+                    "KAU_HideHaulUrgentlyWorkType_Tip".Translate());
+                options.ColumnWidth += Listing.ColumnSpacing;
+                options.Outdent();
+            }
+#endif
             options.CheckboxLabeled("KAU_ToggleNoHauling".Translate(), ref DisableNoHauling);
 #if NET10_0_OR_GREATER
             options.CheckboxLabeled("KAU_DisableNoStorageAlert".Translate(), ref DisableNoStorageAlert);
@@ -205,12 +234,16 @@ public class Settings : ModSettings
             options.GapLine();
 
             if (prevHaulUrgently != DisableHaulUrgently
+                || prevHideHaulUrgently != HideHaulUrgentlyWorkType
                 || prevFinishOff != DisableFinishOff
                 || prevFinishOffWorkType != DisableFinishOffWorkType
                 || prevHarvest != DisableHarvest
                 || prevCut != DisableCut)
             {
                 ValidateDesignators();
+#if NET10_0_OR_GREATER
+                HiddenHaulPriority.Apply();
+#endif
             }
         }
         catch (Exception e)
@@ -232,7 +265,7 @@ public class Settings : ModSettings
     {
         if (Scribe.mode == LoadSaveMode.Inactive || Scribe.mode == LoadSaveMode.Saving)
         {
-            KeyzAllowUtilitesDefOf.KAU_UrgentHaul?.Toggle(!DisableHaulUrgently);
+            KeyzAllowUtilitesDefOf.KAU_UrgentHaul?.Toggle(HaulUrgentlyColumnVisible);
             KeyzAllowUtilitesDefOf.KAU_FinishingOff?.Toggle(!FinishOffDesignationsDisabled);
 
             // Suppressed under Multiplayer: this runs per-client on every load, so an unguarded
@@ -277,6 +310,7 @@ public class Settings : ModSettings
     {
         Scribe_Values.Look(ref MaxSelect, "MaxSelect", 300);
         Scribe_Values.Look(ref DisableHaulUrgently, "DisableHaulUrgently", false);
+        Scribe_Values.Look(ref HideHaulUrgentlyWorkType, "HideHaulUrgentlyWorkType", false);
         Scribe_Values.Look(ref DisableNoHauling, "DisableNoHauling", false);
         Scribe_Values.Look(ref DisableClaimAll, "DisableClaimAll", false);
         Scribe_Values.Look(ref DisableFinishOff, "DisableFinishOff", false);

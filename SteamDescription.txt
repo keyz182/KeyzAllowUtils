@@ -55,6 +55,7 @@ A Haul Urgently tool in the Orders menu.
 [*]Gizmo to haul an item urgently
 [*]Right click the gizmo to haul all on screen or map urgently
 [*]Hold Shift to enter designator mode for area selection
+[*]Hide the Haul+ column in the work tab and keep Haul Urgently on (1.7 only, off by default)
 [*]An alert lists items that no storage accepts, including items marked Haul Urgently (1.7 only)
 [*]Animals marked for hunting are marked Haul Urgently when they die (1.7 only, on by default)
 [/list]
@@ -126,7 +127,7 @@ Available in the debug actions menu (requires debug mode):
 Settings are organised into sections for easy navigation:
 [list]
 [*][b]Selection & Allowing[/b] — Max selected items, selection gizmo toggles (on screen / on map / in rect), select stored, claim all, corpse exclusion
-[*][b]Hauling[/b] — Haul urgently, do not haul, no-storage alert, hunted animals
+[*][b]Hauling[/b] — Haul urgently, hide the Haul+ column, do not haul, no-storage alert, hunted animals
 [*][b]Plants[/b] — Harvest, harvest all, cut, fertile zone, growth threshold
 [*][b]Combat[/b] — Finish off, friendly fire, melee requirement
 [*][b]Mining[/b] — Strip mine

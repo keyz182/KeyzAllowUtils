@@ -51,6 +51,9 @@ public class GameComp(Game game) : GameComponent
     public override void LoadedGame()
     {
         KeyzAllowUtilitiesMod.settings.ValidateDesignators();
+#if NET10_0_OR_GREATER
+        HiddenHaulPriority.Apply();
+#endif
         if (mechUrgentHaulMigrated) return;
         MigrateMechUrgentHaul();
         mechUrgentHaulMigrated = true;

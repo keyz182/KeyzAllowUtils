@@ -92,6 +92,8 @@
     <KUA_ToggleNoHaulUrgentlyDisableDesc>Allow hauling</KUA_ToggleNoHaulUrgentlyDisableDesc>
 
     <KAU_ToggleHaulUrgently>Disable Haul Urgently</KAU_ToggleHaulUrgently>
+    <KAU_HideHaulUrgentlyWorkType>Hide Haul+ in the work tab</KAU_HideHaulUrgentlyWorkType>
+    <KAU_HideHaulUrgentlyWorkType_Tip>Colonists still haul items marked Haul Urgently. While the column is hidden, Haul+ is set to priority 3 for every colonist who can haul. With manual priorities on, jobs set to 1 or 2 come first. In Multiplayer the priorities are not changed.</KAU_HideHaulUrgentlyWorkType_Tip>
     <KAU_ToggleFinishOff>Disable Finish Off</KAU_ToggleFinishOff>
     <KAU_DisableFinishOffWorkType>Right-click only (hide Finish work type)</KAU_DisableFinishOffWorkType>
     <KAU_DisableFinishOffWorkType_Tip>Removes the Finish column from the work tab, plus the finish-off designator, gizmo and keybind. You can still right-click a downed pawn to order a colonist to finish it off.</KAU_DisableFinishOffWorkType_Tip>

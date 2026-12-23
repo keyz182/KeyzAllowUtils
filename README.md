@@ -28,6 +28,7 @@ A new gizmo (button) appears when selecting items that allows you to:
 
 ### Hauling
 * Mark items to **Haul Urgently**
+* Hide the Haul+ column in the work tab and keep Haul Urgently on (1.7 only, off by default)
 * An alert lists items that no storage accepts, and items marked Haul Urgently that no storage accepts (1.7 only)
 * Animals marked for hunting are marked Haul Urgently when they die (1.7 only, on by default)
 
