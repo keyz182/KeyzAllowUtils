@@ -26,6 +26,11 @@ A new gizmo (button) appears when selecting items that allows you to:
   * If items are selected, the keys change only those items
   * You can change both keys in the game's key bindings, under "Allow Utilites"
 
+### Hauling
+* Mark items to **Haul Urgently**
+* An alert lists items that no storage accepts, and items marked Haul Urgently that no storage accepts (1.7 only)
+* Animals marked for hunting are marked Haul Urgently when they die (1.7 only, on by default)
+
 ### Plant Management
 Two new gizmos for efficient plant management:
 

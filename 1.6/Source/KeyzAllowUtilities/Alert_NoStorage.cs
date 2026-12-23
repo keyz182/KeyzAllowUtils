@@ -8,7 +8,8 @@ namespace KeyzAllowUtilities;
 
 /// <summary>
 /// Lists loose, unforbidden items on player home maps that no enabled storage is allowed to
-/// accept. Checks storage filters only, not free space. Found by the game automatically as an
+/// accept, plus anything marked Haul Urgently on any map in the same position. Checks storage
+/// filters only, not free space. Found by the game automatically as an
 /// Alert subclass. 1.7 only.
 /// </summary>
 public class Alert_NoStorage : Alert
@@ -16,6 +17,7 @@ public class Alert_NoStorage : Alert
     private const int RecheckIntervalTicks = 250;
 
     private readonly List<Thing> culprits = new();
+    private readonly HashSet<Thing> seen = new();
     private int lastCheckTick = -RecheckIntervalTicks;
 
     public Alert_NoStorage()
@@ -50,16 +52,31 @@ public class Alert_NoStorage : Alert
     private void FindCulprits()
     {
         culprits.Clear();
+        seen.Clear();
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
             List<IHaulDestination> destinations = map.haulDestinationManager.AllHaulDestinationsListForReading;
-            foreach (Thing t in map.listerHaulables.ThingsPotentiallyNeedingHauling())
+            if (map.IsPlayerHome)
             {
-                if (!t.Spawned || t.IsForbidden(Faction.OfPlayer)) continue;
-                if (!HasAcceptingStorage(t, destinations)) culprits.Add(t);
+                foreach (Thing t in map.listerHaulables.ThingsPotentiallyNeedingHauling())
+                    AddIfNoStorage(t, destinations);
+            }
+
+            // listerHaulables leaves out chunks unless they carry the vanilla Haul designation,
+            // which Haul Urgently does not add (issue #24), so check urgent items directly.
+            foreach (Designation des in map.designationManager
+                         .SpawnedDesignationsOfDef(KeyzAllowUtilitesDefOf.KAU_HaulUrgentlyDesignation))
+            {
+                Thing t = des.target.Thing;
+                if (t != null && !t.IsInValidBestStorage()) AddIfNoStorage(t, destinations);
             }
         }
+    }
+
+    private void AddIfNoStorage(Thing t, List<IHaulDestination> destinations)
+    {
+        if (!t.Spawned || t.IsForbidden(Faction.OfPlayer) || HasAcceptingStorage(t, destinations)) return;
+        if (seen.Add(t)) culprits.Add(t);
     }
 
     private static bool HasAcceptingStorage(Thing t, List<IHaulDestination> destinations)
