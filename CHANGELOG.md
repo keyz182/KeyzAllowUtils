@@ -8,6 +8,19 @@
 - publish - ([b9b5c19](https://github.com/keyz182/KeyzAllowUtils/commit/b9b5c19b1858670885d75023dd86905ba6c8f0d2)) - [@keyz182](https://github.com/keyz182)
 
 - - -
+## [v1.9.0](https://github.com/keyz182/KeyzAllowUtils/compare/a794b92b80467a2ac6b6133605c7c88dbee65f68..v1.9.0) - 2026-12-23
+#### Bug Fixes
+- no-storage alert covers every Haul Urgently item (1.7) - ([d822a62](https://github.com/keyz182/KeyzAllowUtils/commit/d822a6258f21adc16eab0dd0e021cb9dde548510)) - [@keyz182](https://github.com/keyz182)
+- anchor architect search filter on DrawGizmoGrid call - ([4c4a698](https://github.com/keyz182/KeyzAllowUtils/commit/4c4a6989a6a144d21c8a6fa1eed3ae0e06ce7e1a)) - [@keyz182](https://github.com/keyz182)
+#### Documentation
+- update changelog for v1.8.0 - ([a794b92](https://github.com/keyz182/KeyzAllowUtils/commit/a794b92b80467a2ac6b6133605c7c88dbee65f68)) - github-actions[bot]
+#### Features
+- right-click bulk orders for harvest, chop and cut (1.7) - ([e2053b3](https://github.com/keyz182/KeyzAllowUtils/commit/e2053b3f928b3960c53b94e518daad9c7c5d545b)) - [@keyz182](https://github.com/keyz182)
+- hide the Haul+ work column but keep it active (1.7) - ([c786336](https://github.com/keyz182/KeyzAllowUtils/commit/c786336b32875db5e13f33c1772b061b7eaf8150)) - [@keyz182](https://github.com/keyz182)
+- clearer names for the allow all and forbid all keys (1.7) - ([450dd70](https://github.com/keyz182/KeyzAllowUtils/commit/450dd702799ac847d563124f7fe474012bb786cc)) - [@keyz182](https://github.com/keyz182)
+
+- - -
+
 
 ## [v1.7.0](https://github.com/keyz182/KeyzAllowUtils/compare/v1.6.2..v1.7.0) - 2026-11-07
 #### Bug Fixes
