@@ -44,6 +44,7 @@ A gizmo on storage buildings (shelves, etc.) and stockpile zones that selects al
    [list]
    [*][b]Home key[/b] - Allow all items across the map (excludes corpses by default; hold Shift to include)
    [*][b]End key[/b] - Forbid all items across the map
+   [*]If items are selected, the keys change only those items
    [/list]
 [/list]
 

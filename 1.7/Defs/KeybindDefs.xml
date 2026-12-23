@@ -11,14 +11,14 @@
     <KeyBindingDef>
         <category>KAU_AllowUtilities</category>
         <defName>KAU_Allow</defName>
-        <label>Allow</label>
+        <label>Allow all on map (or selected items)</label>
         <defaultKeyCodeA>Home</defaultKeyCodeA>
     </KeyBindingDef>
 
     <KeyBindingDef>
         <category>KAU_AllowUtilities</category>
         <defName>KAU_Forbid</defName>
-        <label>Forbid</label>
+        <label>Forbid all on map (or selected items)</label>
         <defaultKeyCodeA>End</defaultKeyCodeA>
     </KeyBindingDef>
 

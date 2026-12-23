@@ -23,6 +23,8 @@ A new gizmo (button) appears when selecting items that allows you to:
 * Convenient Hotkeys:
   * **Home key** - Allow all items across the map
   * **End key** - Forbid all items across the map
+  * If items are selected, the keys change only those items
+  * You can change both keys in the game's key bindings, under "Allow Utilites"
 
 ### Plant Management
 Two new gizmos for efficient plant management:
