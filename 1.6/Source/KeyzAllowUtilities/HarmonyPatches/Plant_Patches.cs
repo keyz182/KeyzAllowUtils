@@ -139,7 +139,7 @@ public static class Plant_Patches
     /// call. Two overlapping passes were producing duplicate sync commands under Multiplayer;
     /// a single merged pass leaves ToDefSet's dedup to do the union work.
     /// </summary>
-    private static List<Plant> MergeSelectionWithInstance(Plant instance)
+    internal static List<Plant> MergeSelectionWithInstance(Plant instance)
     {
         List<Plant> merged = [instance];
         if (TryGetSelectedOfCategory(ThingCategory.Plant, out List<Thing> things))

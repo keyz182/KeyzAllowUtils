@@ -86,6 +86,13 @@ A new designator to create or expand growing zones that only targets fertile gro
 [*]Designate trees for chopping regardless of growth level
 [/list]
 
+[b]Harvest, Chop wood and Cut plants (1.7 only)[/b]
+[list]
+[*]Right-click the button on a selected plant to mark all plants of the selected types on screen or on the map
+[*]Right-click Harvest or Chop wood to mark all plants or all trees on the map. This also works in the Architect menu
+[*]Shift-click the button on a selected plant to pick up the drag tool
+[/list]
+
 [b]Cut Blighted[/b]
 Designate only blighted plants for cutting.
 

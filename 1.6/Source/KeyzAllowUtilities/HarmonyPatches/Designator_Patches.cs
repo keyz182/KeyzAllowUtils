@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -34,7 +35,8 @@ public interface IClearsOwnDesignationsOnly
 /// use the same predicate.
 ///
 /// Scoped deliberately to designators implementing <see cref="IClearsOwnDesignationsOnly"/> —
-/// vanilla and other mods' designators are left untouched.
+/// other mods' designators are left untouched. On 1.7, vanilla Harvest and Chop wood also gain a
+/// bulk option from <see cref="T:KeyzAllowUtilities.BulkPlantDesignation"/>.
 /// </summary>
 [HarmonyPatch(typeof(Designator), nameof(Designator.RightClickFloatMenuOptions), MethodType.Getter)]
 public static class Designator_RightClickFloatMenuOptions_Patch
@@ -45,6 +47,13 @@ public static class Designator_RightClickFloatMenuOptions_Patch
     [HarmonyPostfix]
     public static void Postfix(Designator __instance, ref IEnumerable<FloatMenuOption> __result)
     {
+#if NET10_0_OR_GREATER
+        if (BulkPlantDesignation.HasMenu(__instance))
+        {
+            __result = BulkPlantDesignation.ArchitectOptions(__instance).Concat(__result);
+            return;
+        }
+#endif
         if (__instance is not IClearsOwnDesignationsOnly clearer) return;
         if (__instance.Map?.designationManager == null || clearer.ClearDesignation == null) return;
 

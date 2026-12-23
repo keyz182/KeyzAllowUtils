@@ -62,6 +62,15 @@
     <KAU_RemoveFloorDrag>{0}: drag to remove</KAU_RemoveFloorDrag>
     <KAU_RemoveFloorAllOnMap>{0}: remove all on map</KAU_RemoveFloorAllOnMap>
     <KAU_NoRemovableFloors>No removable floors on this map</KAU_NoRemovableFloors>
+    <KAU_RightClickPlantsTip>Right-click: mark more plants at once.</KAU_RightClickPlantsTip>
+    <KAU_HarvestTypesOnScreen>Harvest selected types on screen ({0})</KAU_HarvestTypesOnScreen>
+    <KAU_HarvestTypesOnMap>Harvest selected types on map ({0})</KAU_HarvestTypesOnMap>
+    <KAU_HarvestEverythingOnMap>Harvest all plants on map ({0})</KAU_HarvestEverythingOnMap>
+    <KAU_ChopTypesOnScreen>Chop selected types on screen ({0})</KAU_ChopTypesOnScreen>
+    <KAU_ChopTypesOnMap>Chop selected types on map ({0})</KAU_ChopTypesOnMap>
+    <KAU_ChopEverythingOnMap>Chop all trees on map ({0})</KAU_ChopEverythingOnMap>
+    <KAU_CutTypesOnScreen>Cut selected types on screen ({0})</KAU_CutTypesOnScreen>
+    <KAU_CutTypesOnMap>Cut selected types on map ({0})</KAU_CutTypesOnMap>
     <KAU_ShiftClickTip>Shift-click: pick the matching tool to drag over an area.</KAU_ShiftClickTip>
     <KAU_AutoHaulHuntedAnimals>Auto haul hunted animals</KAU_AutoHaulHuntedAnimals>
     <KAU_AutoHaulHuntedAnimals_Tip>When an animal marked for hunting dies, its corpse is marked Haul Urgently.</KAU_AutoHaulHuntedAnimals_Tip>
