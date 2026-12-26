@@ -91,6 +91,7 @@ Portions of the materials used to create this content/mod are trademarks and/or 
 * Ludeon Studios for RimWorld
 * Marnador for the [RimWorld Font](https://github.com/spdskatr/RWModdingResources/raw/master/RimWordFont.ttf)
 * @Null-Fault for language fixes
+* @Arzadist for the Russian translation
 * @fourging for claimable door fixes
 * @ましろ for Lifter patches
 * @llunak for gizmo fixes

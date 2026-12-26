@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <KeyzAllowUtilities_SettingsCategory>Keyz' Allow Utilities</KeyzAllowUtilities_SettingsCategory>
+    <KAU_SettingsTitle>Keyz' Allow Utilities</KAU_SettingsTitle>
+    <KAU_Section_Selection>Выделение и разрешение</KAU_Section_Selection>
+    <KAU_Section_Hauling>Переноска</KAU_Section_Hauling>
+    <KAU_Section_Plants>Растения</KAU_Section_Plants>
+    <KAU_Section_Combat>Бой</KAU_Section_Combat>
+    <KAU_Section_Mining>Добыча</KAU_Section_Mining>
+    <KAU_Section_Shortcuts>Быстрые команды</KAU_Section_Shortcuts>
+    <KAU_Section_Diagnostics>Диагностика</KAU_Section_Diagnostics>
+    <KAU_Section_Architect>Меню «Архитектор»</KAU_Section_Architect>
+    <KAU_MpDebugLogging>Записывать решения Select Similar в журнале сетевой игры (диагностика)</KAU_MpDebugLogging>
+    <KAU_MpDebugLogging_Tip>По умолчанию выключено. При включении записывает отдельную строку для каждого перехваченного вызова Designate* при исключении из синхронизации сетевой игры, а также для каждого перетаскивания Select Similar, дошедшего до переопределённого обработчика. Предназначено для записи одного перетаскивания при диагностике ошибки сетевой игры; при постоянном использовании создаёт много записей.</KAU_MpDebugLogging_Tip>
+    <KeyzAllowUtilities_Settings_MaxSelect>Максимум выбранных объектов: [{0}]</KeyzAllowUtilities_Settings_MaxSelect>
+    <KUA_AllowAll>Разрешить всё на карте</KUA_AllowAll>
+    <KUA_AllowAllExcludingCorpses>Разрешить всё на карте (кроме трупов)</KUA_AllowAllExcludingCorpses>
+    <KUA_ForbidAll>Запретить всё на карте</KUA_ForbidAll>
+    <KUA_Allowed>Разрешено объектов: {0}</KUA_Allowed>
+    <KUA_AllowedExcludingCorpses>Разрешено объектов: {0} (без трупов)</KUA_AllowedExcludingCorpses>
+    <KUA_Forbidden>Запрещено объектов: {0}</KUA_Forbidden>
+    <KUA_MultiSelect>Инструменты выделения</KUA_MultiSelect>
+    <KUA_MultiSelectDesc>Различные инструменты выделения объектов этого типа. Удерживайте Shift, чтобы не учитывать материал.</KUA_MultiSelectDesc>
+    <KUA_SelectOnScreen>Выделить похожие объекты на экране</KUA_SelectOnScreen>
+    <KUA_SelectOnMap>Выделить похожие объекты на карте</KUA_SelectOnMap>
+    <KUA_SelectInRect>Выделить похожие объекты в области</KUA_SelectInRect>
+    <KAU_DisableClaimAll>Отключить «Захватить все»</KAU_DisableClaimAll>
+
+    <KUA_SelectRotting>Выделить разлагающиеся трупы</KUA_SelectRotting>
+    <KUA_SelectRottingDesc>Выделить трупы, которые начали разлагаться или мумифицировались. Щёлкните правой кнопкой мыши, чтобы открыть варианты для экрана и всей карты.</KUA_SelectRottingDesc>
+    <KUA_SelectRottingOnScreen>Выделить разлагающиеся трупы на экране</KUA_SelectRottingOnScreen>
+    <KUA_SelectRottingOnMap>Выделить разлагающиеся трупы на карте</KUA_SelectRottingOnMap>
+
+    <KUA_SelectOnScreenWithStuff>Выделить похожие объекты на экране, изготовленные из ресурса «{0}»</KUA_SelectOnScreenWithStuff>
+    <KUA_SelectOnMapWithStuff>Выделить похожие объекты на карте, изготовленные из ресурса «{0}»</KUA_SelectOnMapWithStuff>
+    <KUA_SelectInRectWithStuff>Выделить похожие объекты в области, изготовленные из ресурса «{0}»</KUA_SelectInRectWithStuff>
+
+    <KUA_HarvestGrown>Собрать зрелые растения</KUA_HarvestGrown>
+    <KUA_HarvestGrownDesc>Помечает полностью выросшие растения для сбора урожая или других продуктов.</KUA_HarvestGrownDesc>
+
+    <KUA_HarvestGrownWood>Срубить зрелые деревья</KUA_HarvestGrownWood>
+    <KUA_HarvestGrownWoodDesc>Помечает полностью выросшие деревья для рубки на древесину.</KUA_HarvestGrownWoodDesc>
+
+    <KUA_HarvestOnScreen>Собрать все зрелые растения на экране</KUA_HarvestOnScreen>
+    <KUA_HarvestOnMap>Собрать все зрелые растения на карте</KUA_HarvestOnMap>
+
+    <KUA_CutGrown>Срезать зрелые растения</KUA_CutGrown>
+    <KUA_CutGrownDesc>Помечает полностью выросшие растения для срезания и уничтожения. Растение будет удалено целиком, а вся получаемая с него пища или ресурсы будут собраны.</KUA_CutGrownDesc>
+
+    <KUA_CutGrownOnScreen>Срезать все зрелые растения на экране</KUA_CutGrownOnScreen>
+    <KUA_CutGrownOnMap>Срезать все зрелые растения на карте</KUA_CutGrownOnMap>
+
+    <KAU_NoKill>Нельзя добить</KAU_NoKill>
+    <KAU_Kill>Добить: {0} [{1}]</KAU_Kill>
+    <KAU_StripKill>Раздеть, затем добить: {0} [{1}]</KAU_StripKill>
+    <KAU_MeleeTooLow>Недостаточный навык ближнего боя: {0}</KAU_MeleeTooLow>
+    <KAU_ShootingTooLow>Недостаточный навык стрельбы: {0}</KAU_ShootingTooLow>
+    <KAU_NoStorageAlert>Нет места для хранения предметов ({0})</KAU_NoStorageAlert>
+    <KAU_NoStorageAlertDesc>На карте нет складов или хранилищ, в которых разрешено хранить эти предметы, поэтому их нельзя переносить. Сюда входят предметы, отмеченные как требующие срочной переноски, например каменные глыбы. Разрешите хранение этих предметов на складе или запретите их, чтобы скрыть это уведомление.</KAU_NoStorageAlertDesc>
+    <KAU_RemoveFloorMatching>Удалить определённый тип пола</KAU_RemoveFloorMatching>
+    <KAU_RemoveFloorMatchingDesc>Выберите тип пола на этой карте, затем проведите мышью, чтобы отметить для удаления только этот тип, либо удалите сразу все такие покрытия. Другие типы пола не затрагиваются.</KAU_RemoveFloorMatchingDesc>
+    <KAU_RemoveFloorDrag>{0}: выделить область для удаления</KAU_RemoveFloorDrag>
+    <KAU_RemoveFloorAllOnMap>{0}: удалить всё на карте</KAU_RemoveFloorAllOnMap>
+    <KAU_NoRemovableFloors>На этой карте нет полов, доступных для удаления</KAU_NoRemovableFloors>
+    <KAU_RightClickPlantsTip>Правая кнопка мыши: отметить сразу больше растений.</KAU_RightClickPlantsTip>
+    <KAU_HarvestTypesOnScreen>Собрать выбранные виды на экране ({0})</KAU_HarvestTypesOnScreen>
+    <KAU_HarvestTypesOnMap>Собрать выбранные виды на карте ({0})</KAU_HarvestTypesOnMap>
+    <KAU_HarvestEverythingOnMap>Собрать все растения на карте ({0})</KAU_HarvestEverythingOnMap>
+    <KAU_ChopTypesOnScreen>Срубить выбранные виды на экране ({0})</KAU_ChopTypesOnScreen>
+    <KAU_ChopTypesOnMap>Срубить выбранные виды на карте ({0})</KAU_ChopTypesOnMap>
+    <KAU_ChopEverythingOnMap>Срубить все деревья на карте ({0})</KAU_ChopEverythingOnMap>
+    <KAU_CutTypesOnScreen>Срезать выбранные виды на экране ({0})</KAU_CutTypesOnScreen>
+    <KAU_CutTypesOnMap>Срезать выбранные виды на карте ({0})</KAU_CutTypesOnMap>
+    <KAU_ShiftClickTip>Shift + щелчок: выбрать соответствующий инструмент для выделения области.</KAU_ShiftClickTip>
+    <KAU_AutoHaulHuntedAnimals>Автоматически переносить добытых животных</KAU_AutoHaulHuntedAnimals>
+    <KAU_AutoHaulHuntedAnimals_Tip>Когда животное, помеченное для охоты, умирает, его труп автоматически отмечается для срочной переноски.</KAU_AutoHaulHuntedAnimals_Tip>
+    <KAU_DisableNoStorageAlert>Отключить уведомление «Нет места для хранения предметов»</KAU_DisableNoStorageAlert>
+    <KAU_DisableRangedFinishOff>Отключить добивание из дальнобойного оружия</KAU_DisableRangedFinishOff>
+    <KAU_DisableRangedFinishOff_Tip>Если выключено, колонист с дальнобойным оружием и более высоким навыком стрельбы, чем ближнего боя, добивает цель выстрелом в упор. Такой выстрел всегда убивает.</KAU_DisableRangedFinishOff_Tip>
+    <KAU_Unable>Невозможно атаковать в ближнем бою</KAU_Unable>
+
+    <KUA_HaulUrgently>Срочная переноска</KUA_HaulUrgently>
+    <KUA_HaulUrgentlyDesc>Переноска с высоким приоритетом.</KUA_HaulUrgentlyDesc>
+
+    <KUA_ToggleFinishOff>Добить</KUA_ToggleFinishOff>
+    <KUA_ToggleFinishOffDesc>Переключить режим добивания</KUA_ToggleFinishOffDesc>
+
+    <KUA_ToggleFinishOffDisable>Отменить добивание</KUA_ToggleFinishOffDisable>
+    <KUA_ToggleFinishOffDisableDesc>Отменить добивание</KUA_ToggleFinishOffDisableDesc>
+
+    <KUA_ToggleHaulUrgently>Срочная переноска</KUA_ToggleHaulUrgently>
+    <KUA_ToggleHaulUrgentlyDesc>Срочная переноска</KUA_ToggleHaulUrgentlyDesc>
+
+    <KUA_ToggleHaulUrgentlyDisable>Отменить срочную переноску</KUA_ToggleHaulUrgentlyDisable>
+    <KUA_ToggleHaulUrgentlyDisableDesc>Отменить срочную переноску</KUA_ToggleHaulUrgentlyDisableDesc>
+
+    <KUA_ToggleNoHaulUrgently>Не переносить</KUA_ToggleNoHaulUrgently>
+    <KUA_ToggleNoHaulUrgentlyDesc>Отменяет переноску</KUA_ToggleNoHaulUrgentlyDesc>
+
+    <KUA_ToggleNoHaulUrgentlyDisable>Разрешить переноску</KUA_ToggleNoHaulUrgentlyDisable>
+    <KUA_ToggleNoHaulUrgentlyDisableDesc>Разрешить переноску</KUA_ToggleNoHaulUrgentlyDisableDesc>
+
+    <KAU_ToggleHaulUrgently>Отключить срочную переноску</KAU_ToggleHaulUrgently>
+    <KAU_HideHaulUrgentlyWorkType>Скрыть «Переноска+» на вкладке работ</KAU_HideHaulUrgentlyWorkType>
+    <KAU_HideHaulUrgentlyWorkType_Tip>Колонисты по-прежнему будут переносить предметы, отмеченные для срочной переноски. Пока столбец скрыт, для всех колонистов, способных переносить предметы, приоритет «Переноска+» устанавливается на 3. При включённых ручных приоритетах в первую очередь выполняются работы с приоритетом 1 или 2. В сетевой игре приоритеты не изменяются.</KAU_HideHaulUrgentlyWorkType_Tip>
+    <KAU_ToggleFinishOff>Отключить добивание</KAU_ToggleFinishOff>
+    <KAU_DisableFinishOffWorkType>Только через правый щелчок (скрыть тип работы «Добивание»)</KAU_DisableFinishOffWorkType>
+    <KAU_DisableFinishOffWorkType_Tip>Удаляет столбец «Добивание» со вкладки работ, а также инструмент, команду и горячую клавишу добивания. По-прежнему можно щёлкнуть правой кнопкой мыши по павшей пешке, чтобы приказать колонисту добить её.</KAU_DisableFinishOffWorkType_Tip>
+    <KAU_ToggleStripMine>Отключить выборочную добычу</KAU_ToggleStripMine>
+    <KAU_ToggleAllowFinishOffOnFriendly>Разрешить добивание дружественных пешек</KAU_ToggleAllowFinishOffOnFriendly>
+
+    <KAU_ToggleHarvest>Отключить инструмент и команды сбора урожая</KAU_ToggleHarvest>
+    <KAU_ToggleCut>Отключить инструмент и команды срезания растений</KAU_ToggleCut>
+    <KAU_ToggleSelection>Отключить команды выделения</KAU_ToggleSelection>
+    <KAU_DisableSelectOnScreen>Отключить «Выделить на экране»</KAU_DisableSelectOnScreen>
+    <KAU_DisableSelectOnMap>Отключить «Выделить на карте»</KAU_DisableSelectOnMap>
+    <KAU_DisableSelectInRect>Отключить «Выделить в области»</KAU_DisableSelectInRect>
+    <KAU_DisableSelectRotting>Отключить «Выделить разлагающиеся трупы»</KAU_DisableSelectRotting>
+
+    <KAU_ToggleFertileZone>Отключить инструмент создания плодородной зоны выращивания</KAU_ToggleFertileZone>
+
+    <KAU_ToggleNoHauling>Отключить инструмент и команды запрета переноски</KAU_ToggleNoHauling>
+    <KAU_ToggleDisableAllowShortcuts>Отключить горячие клавиши разрешения и запрета</KAU_ToggleDisableAllowShortcuts>
+    <KAU_ExcludeCorpsesFromAllowAll>Не включать трупы в команду «Разрешить всё» (Shift + «Разрешить» — включить)</KAU_ExcludeCorpsesFromAllowAll>
+    <KAU_DisableSelectStored>Отключить команду «Выделить содержимое хранилища»</KAU_DisableSelectStored>
+
+    <KUA_SelectSimilar>Выделить похожие</KUA_SelectSimilar>
+    <KUA_SelectSimilarDesc>Выделяет предметы, похожие на уже выбранные.</KUA_SelectSimilarDesc>
+
+    <KAU_ToggleDisableAllShortcuts>Отключить все быстрые команды</KAU_ToggleDisableAllShortcuts>
+
+    <KAU_DefErrorLog>Записывать источники ошибок Def</KAU_DefErrorLog>
+    <KAU_DefErrorLogToolTip>Добавляет в журнал новую строку с указанием источника каждой ошибки Def.</KAU_DefErrorLogToolTip>
+
+    <KAU_DisableMeleeRequirementForFinishOff>Отключить требование к навыку ближнего боя для добивания</KAU_DisableMeleeRequirementForFinishOff>
+
+    <KUA_ToggleHaulUrgentlyOnScreen>Срочно перенести всё на экране</KUA_ToggleHaulUrgentlyOnScreen>
+    <KUA_ToggleHaulUrgentlyOnMap>Срочно перенести всё на карте</KUA_ToggleHaulUrgentlyOnMap>
+
+    <KAU_GrowingZone>Зона выращивания (плодор. почва)</KAU_GrowingZone>
+    <KAU_DesignatorGrowingZoneDesc>Создаёт зону, в которой колонисты будут выращивать выбранный вид растений. Зона охватывает только плодородные клетки.</KAU_DesignatorGrowingZoneDesc>
+
+    <KAU_DesignatorZoneExpand>Расширить зону (только плодородная почва)</KAU_DesignatorZoneExpand>
+
+    <KAU_StripMine>Выборочная добыча</KAU_StripMine>
+    <KAU_StripMineDesc>Позволяет добывать ресурсы по сетке, а не целиком всю область.</KAU_StripMineDesc>
+
+    <KUA_NoHaul>Не переносить</KUA_NoHaul>
+    <KUA_NoHaulDesc>Запрещает переносить этот предмет, например, на склады. При этом предметы по-прежнему можно доставлять к рабочим местам — например, ресурсы к верстаку — или использовать в рецептах на верстаке.</KUA_NoHaulDesc>
+
+    <KAU_DesignatorFloors>Выбор типа пола</KAU_DesignatorFloors>
+    <KAU_DesignatorFloorsDesc>Позволяет выбрать тип пола для строительства.</KAU_DesignatorFloorsDesc>
+    <KAU_GrabbedTerrain>Выбранный ландшафт</KAU_GrabbedTerrain>
+    <KAU_GrabTerrain>Взять</KAU_GrabTerrain>
+
+    <KAU_OOB>За пределами доступной области</KAU_OOB>
+    <KAU_NotBuildable>Нельзя построить</KAU_NotBuildable>
+    <KAU_ResearchNotFinished>Исследование не завершено</KAU_ResearchNotFinished>
+
+
+    <KAU_NotAPlant>Не является растением</KAU_NotAPlant>
+    <KAU_NotHarvestable>Нельзя собрать</KAU_NotHarvestable>
+    <KAU_NoHarvestableThing>Нет объекта, пригодного для сбора</KAU_NoHarvestableThing>
+    <KAU_AlreadyDesignated>Уже отмечено</KAU_AlreadyDesignated>
+    <KAU_NotFullyGrown>Ещё не выросло</KAU_NotFullyGrown>
+    <KAU_WildGrassExcluded>Дикая трава (включите в настройках мода)</KAU_WildGrassExcluded>
+    <KAU_PartyHunt>Групповая охота</KAU_PartyHunt>
+    <KAU_PartyHuntDesc>Когда пешка находится под управлением игрока, а режим стрельбы по готовности включён, она стреляет по отмеченным для охоты животным в пределах досягаемости. Пешка не перемещается.</KAU_PartyHuntDesc>
+    <KAU_DisablePartyHunt>Отключить групповую охоту</KAU_DisablePartyHunt>
+    <KAU_HarvestWildGrass>Собирать дикую траву</KAU_HarvestWildGrass>
+    <KAU_HarvestWildGrass_Tip>Если выключено, команды «Собрать зрелые растения» и «Собрать всё» пропускают дикую траву. Некоторые моды добавляют траве возможность давать сено. Посеянные культуры, например сенокосная трава, собираются всегда.</KAU_HarvestWildGrass_Tip>
+
+    <KUA_CutBlighted>Срезать поражённые растения</KUA_CutBlighted>
+    <KUA_CutBlightedDesc>Срезать только поражённые растения.</KUA_CutBlightedDesc>
+
+    <KUA_SelectStored>Выделить содержимое хранилища</KUA_SelectStored>
+    <KUA_SelectStoredDesc>Выделяет все предметы в этом хранилище. Удерживайте Shift, чтобы добавить их к текущему выделению.</KUA_SelectStoredDesc>
+
+    <KUA_ClaimAllDoors>Захватить все двери</KUA_ClaimAllDoors>
+    <KUA_ClaimAllDoorsDesc>Захватывает все двери на карте, которые в данный момент может присвоить игрок.</KUA_ClaimAllDoorsDesc>
+    <KUA_ClaimedDoors>Захвачено дверей: {0}</KUA_ClaimedDoors>
+    <KUA_DesignatedCount>Отмечено объектов: {0}</KUA_DesignatedCount>
+
+    <KAU_PlantGrownLevel>Считать растения зрелыми при росте: {0}%</KAU_PlantGrownLevel>
+    <KAU_PlantGrownLevelTooltip>Уровень роста, используемый командами «Собрать зрелые растения», «Срубить зрелые деревья» и «Срезать зрелые растения». При 100% отмечаются только полностью созревшие растения. Уменьшите значение, чтобы отмечать также почти выросшие растения.</KAU_PlantGrownLevelTooltip>
+    <KAU_GrownThresholdNote>Отмечает растения с уровнем роста не ниже {0}%. Изменить значение можно в настройках мода.</KAU_GrownThresholdNote>
+
+    <KUA_HarvestAll>Собрать всё</KUA_HarvestAll>
+    <KUA_HarvestAllDesc>Помечает все растения, пригодные для сбора, независимо от уровня роста.</KUA_HarvestAllDesc>
+
+    <KUA_HarvestAllWood>Срубить все деревья</KUA_HarvestAllWood>
+    <KUA_HarvestAllWoodDesc>Помечает деревья для рубки на древесину независимо от уровня роста.</KUA_HarvestAllWoodDesc>
+
+    <KUA_HarvestAllOnScreen>Собрать всё на экране (любой уровень роста)</KUA_HarvestAllOnScreen>
+    <KUA_HarvestAllOnMap>Собрать всё на карте (любой уровень роста)</KUA_HarvestAllOnMap>
+
+    <KUA_HarvestAllWoodOnScreen>Срубить все деревья на экране (любой уровень роста)</KUA_HarvestAllWoodOnScreen>
+    <KUA_HarvestAllWoodOnMap>Срубить все деревья на карте (любой уровень роста)</KUA_HarvestAllWoodOnMap>
+
+    <KAU_ToggleHarvestAll>Отключить инструмент и команды «Собрать всё»</KAU_ToggleHarvestAll>
+
+    <KAU_NotAPawn>Не является пешкой</KAU_NotAPawn>
+    <KAU_NotFriendlyOrDowned>Не является дружественной или павшей пешкой</KAU_NotFriendlyOrDowned>
+
+    <KAU_ArchitectSearchFilter>Поиск в меню «Архитектор» скрывает несовпадающие элементы</KAU_ArchitectSearchFilter>
+    <KAU_ArchitectSearchFilter_Tip>Если включено, поиск в меню «Архитектор» показывает только подходящие элементы. Если выключено, игра затемняет элементы, не соответствующие запросу. Переключить режим также можно кнопкой-фильтром рядом со строкой поиска.</KAU_ArchitectSearchFilter_Tip>
+    <KAU_ArchitectSearchFilterOn>Фильтр поиска: включён\nПоказываются только совпадающие элементы.\n\nНажмите, чтобы вместо этого затемнять несовпадающие элементы.</KAU_ArchitectSearchFilterOn>
+    <KAU_ArchitectSearchFilterOff>Фильтр поиска: выключен\nНесовпадающие элементы затемнены.\n\nНажмите, чтобы показывать только совпадающие элементы.</KAU_ArchitectSearchFilterOff>
+</LanguageData>

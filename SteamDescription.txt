@@ -146,6 +146,7 @@ Settings are organised into sections for easy navigation:
 [*]Ludeon for the Game[/*]
 [*]Marnador for the [url=https://github.com/spdskatr/RWModdingResources/raw/master/RimWordFont.ttf]Rimworld Font[/url][/*]
 [*]@Null-Fault for language fixes[/*]
+[*]@Arzadist for the Russian translation[/*]
 [*]@fourging for claimable door fixes[/*]
 [*]@ましろ for Lifter patches[/*]
 [*]@llunak for gizmo fixes[/*]
