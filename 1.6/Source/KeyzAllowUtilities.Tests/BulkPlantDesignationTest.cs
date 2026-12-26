@@ -9,6 +9,7 @@ using Xunit;
 namespace KeyzAllowUtilities.Tests
 {
     [TestSubject(typeof(BulkPlantDesignation))]
+    [Collection("ModSettings")] // shares the static KeyzAllowUtilitiesMod.settings, so must not run in parallel
     public class BulkPlantDesignationTest
     {
         // Constructors are skipped for the same reason as in WildGrassTest.

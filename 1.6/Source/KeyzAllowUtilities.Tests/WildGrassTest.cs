@@ -10,6 +10,7 @@ using Xunit;
 namespace KeyzAllowUtilities.Tests
 {
     [TestSubject(typeof(Plant_Patches))]
+    [Collection("ModSettings")] // shares the static KeyzAllowUtilitiesMod.settings, so must not run in parallel
     public class WildGrassTest
     {
         // Same construction strategy as DesignatorClearTest: ThingDef..ctor() reaches Unity's

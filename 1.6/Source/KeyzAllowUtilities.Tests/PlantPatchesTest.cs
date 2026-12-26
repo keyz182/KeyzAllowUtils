@@ -7,6 +7,7 @@ using Xunit;
 namespace KeyzAllowUtilities.Tests
 {
     [TestSubject(typeof(Plant_Patches))]
+    [Collection("ModSettings")] // shares the static KeyzAllowUtilitiesMod.settings, so must not run in parallel
     public class PlantPatchesTest
     {
         // Plant_Patches.IsFullyGrown reads KeyzAllowUtilitiesMod.settings.PlantGrownLevel
