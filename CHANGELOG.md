@@ -12,6 +12,16 @@
 - **(version)** v1.9.0 - ([d7eee95](https://github.com/keyz182/KeyzAllowUtils/commit/d7eee95a5db4da9cdeadd0e64cd06d951ffced51)) - github-actions[bot]
 
 - - -
+## [v1.10.0](https://github.com/keyz182/KeyzAllowUtils/compare/58f42af10d08ef8b4d0c5cfc9e82e9fa56538277..v1.10.0) - 2026-12-26
+#### Bug Fixes
+- stop crash when a bill's ingredient cells are full - ([6e90469](https://github.com/keyz182/KeyzAllowUtils/commit/6e90469786572ebbc6ff2dea151b9316f2dacf61)) - [@keyz182](https://github.com/keyz182)
+#### Documentation
+- update changelog for v1.9.0 - ([58f42af](https://github.com/keyz182/KeyzAllowUtils/commit/58f42af10d08ef8b4d0c5cfc9e82e9fa56538277)) - github-actions[bot]
+#### Features
+- add Russian translation - ([54b1a4c](https://github.com/keyz182/KeyzAllowUtils/commit/54b1a4ce963252f542312fa367f7257e9db6682f)) - [@keyz182](https://github.com/keyz182)
+
+- - -
+
 
 ## [v1.8.0](https://github.com/keyz182/KeyzAllowUtils/compare/v1.7.0..v1.8.0) - 2026-12-23
 #### Documentation
