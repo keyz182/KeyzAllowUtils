@@ -9,6 +9,17 @@
 - **(version)** v1.10.0 - ([d8fcf97](https://github.com/keyz182/KeyzAllowUtils/commit/d8fcf97306b8a7d197b5784cb7754d79eb9b180c)) - github-actions[bot]
 
 - - -
+## [v1.11.0](https://github.com/keyz182/KeyzAllowUtils/compare/cfd42dbf4138f1e0b7a6cc7eabea6953dfae8b07..v1.11.0) - 2026-12-29
+#### Bug Fixes
+- Harvest all replaces an existing cut order - ([32c3176](https://github.com/keyz182/KeyzAllowUtils/commit/32c31761a8c4b57bc2868ced77db71390c3237ba)) - [@keyz182](https://github.com/keyz182)
+- Harvest grown replaces an existing cut order - ([0d5c84d](https://github.com/keyz182/KeyzAllowUtils/commit/0d5c84d1a6d4719483707854c7477228f2c5f667)) - [@keyz182](https://github.com/keyz182)
+#### Documentation
+- update changelog for v1.10.0 - ([cfd42db](https://github.com/keyz182/KeyzAllowUtils/commit/cfd42dbf4138f1e0b7a6cc7eabea6953dfae8b07)) - github-actions[bot]
+#### Features
+- right-click grown tools to mark the whole map (1.7) - ([514a8e5](https://github.com/keyz182/KeyzAllowUtils/commit/514a8e52cace937902afa7761c97b52c8b6bebfd)) - [@keyz182](https://github.com/keyz182)
+
+- - -
+
 
 ## [v1.9.0](https://github.com/keyz182/KeyzAllowUtils/compare/v1.8.0..v1.9.0) - 2026-12-26
 #### Bug Fixes
