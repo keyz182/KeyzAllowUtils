@@ -75,6 +75,8 @@ public class Designator_HarvestGrown : Designator_Plants, IClearsOwnDesignations
 
     public override void DesignateThing(Thing t)
     {
+        // As vanilla does: a plant already marked Cut must not end up with both orders.
+        Map.designationManager.RemoveAllDesignationsOn(t);
         Map.designationManager.AddDesignation(new Designation((LocalTargetInfo) t, DesignationDefOf.HarvestPlant));
         t.SetForbidden(false, false);
     }
