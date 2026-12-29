@@ -46,6 +46,7 @@ Two new gizmos for efficient plant management:
 **Harvest, Chop wood and Cut plants (1.7 only)**
 * Right-click the button on a selected plant to mark all plants of the selected types on screen or on the map
 * Right-click Harvest or Chop wood to mark all plants or all trees on the map. This also works in the Architect menu
+* Right-click Harvest grown or Chop grown wood in the Architect menu to mark all fully grown plants or trees on the map
 * Shift-click the button on a selected plant to pick up the drag tool
 
 "Fully grown" means mature by default. To also mark plants that are nearly grown, lower the growth threshold in the mod settings (for example, 95%).

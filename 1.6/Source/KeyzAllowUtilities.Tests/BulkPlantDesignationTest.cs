@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -63,5 +64,26 @@ namespace KeyzAllowUtilities.Tests
         [Fact]
         public void NullPlant_IsRejected() =>
             Assert.False(BulkPlantDesignation.IsBulkTarget(null, null));
+
+        [Theory]
+        [InlineData(typeof(Designator_HarvestGrown), "KAU_HarvestGrownEverythingOnMap")]
+        [InlineData(typeof(Designator_HarvestGrownWood), "KAU_ChopGrownEverythingOnMap")]
+        [InlineData(typeof(Designator_PlantsHarvest), "KAU_HarvestEverythingOnMap")]
+        [InlineData(typeof(Designator_PlantsHarvestWood), "KAU_ChopEverythingOnMap")]
+        [InlineData(typeof(Designator_PlantsCut), null)]
+        [InlineData(typeof(Designator_CutGrown), null)]
+        public void MapKeyFor_OffersMapOrderOnlyWhereSafe(Type tool, string expected)
+        {
+            var designator = (Designator)RuntimeHelpers.GetUninitializedObject(tool);
+            Assert.Equal(expected, BulkPlantDesignation.MapKeyFor(designator));
+        }
+
+        // The grown tools must not count as vanilla ones, or they would also gain the
+        // "selected types" menu meant for the game's own buttons.
+        [Theory]
+        [InlineData(typeof(Designator_HarvestGrown))]
+        [InlineData(typeof(Designator_HarvestGrownWood))]
+        public void HasMenu_IsFalseForGrownTools(Type tool) =>
+            Assert.False(BulkPlantDesignation.HasMenu((Designator)RuntimeHelpers.GetUninitializedObject(tool)));
     }
 }

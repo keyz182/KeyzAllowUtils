@@ -90,6 +90,7 @@ A new designator to create or expand growing zones that only targets fertile gro
 [list]
 [*]Right-click the button on a selected plant to mark all plants of the selected types on screen or on the map
 [*]Right-click Harvest or Chop wood to mark all plants or all trees on the map. This also works in the Architect menu
+[*]Right-click Harvest grown or Chop grown wood in the Architect menu to mark all fully grown plants or trees on the map
 [*]Shift-click the button on a selected plant to pick up the drag tool
 [/list]
 

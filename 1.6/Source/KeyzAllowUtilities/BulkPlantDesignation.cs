@@ -8,15 +8,17 @@ using Verse;
 namespace KeyzAllowUtilities;
 
 /// <summary>
-/// Right-click bulk orders for the game's own Harvest, Chop wood and Cut plants tools, like Allow
-/// Tool. Marks through the designator itself, so the game's rules and warnings apply. 1.7 only.
+/// Right-click bulk orders for the game's own Harvest, Chop wood and Cut plants tools, and for this
+/// mod's Harvest grown and Chop grown wood, like Allow Tool. Marks through the designator itself,
+/// so its own rules and warnings apply. 1.7 only.
 /// </summary>
 public static class BulkPlantDesignation
 {
     /// <summary>Label keys for one tool. AllOnMap is null when the tool has no such option.</summary>
     private readonly record struct MenuKeys(string TypeOnScreen, string TypeOnMap, string AllOnMap);
 
-    // Exact types only: the mod's own designators inherit from these and have their own menus.
+    // Exact types only: the mod's own designators inherit from these, and must not gain the
+    // "selected types" options. MapKeyFor adds the grown tools' map-wide option.
     // Cut has no "all on map" because it would destroy crops along with everything else.
     private static MenuKeys? KeysFor(Designator designator)
     {
@@ -28,6 +30,17 @@ public static class BulkPlantDesignation
             return new MenuKeys("KAU_CutTypesOnScreen", "KAU_CutTypesOnMap", null);
         return null;
     }
+
+    /// <summary>
+    /// Label key for the tool's "all on map" option, or null when it has none. Cut grown has none
+    /// for the same reason as Cut.
+    /// </summary>
+    internal static string MapKeyFor(Designator designator) => designator switch
+    {
+        Designator_HarvestGrown => "KAU_HarvestGrownEverythingOnMap",
+        Designator_HarvestGrownWood => "KAU_ChopGrownEverythingOnMap",
+        _ => KeysFor(designator)?.AllOnMap,
+    };
 
     public static bool HasMenu(Designator designator) => KeysFor(designator) != null;
 
@@ -47,7 +60,7 @@ public static class BulkPlantDesignation
     /// <summary>Extra options for the tool in the Architect menu, where no plant is selected.</summary>
     public static IEnumerable<FloatMenuOption> ArchitectOptions(Designator designator)
     {
-        if (KeysFor(designator) is not { AllOnMap: { } key } || designator.Map == null) yield break;
+        if (MapKeyFor(designator) is not { } key || designator.Map == null) yield break;
         yield return Option(key, designator, PlantsOnMap(designator.Map), null);
     }
 

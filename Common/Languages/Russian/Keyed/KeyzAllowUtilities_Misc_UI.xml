@@ -69,6 +69,8 @@
     <KAU_ChopTypesOnScreen>Срубить выбранные виды на экране ({0})</KAU_ChopTypesOnScreen>
     <KAU_ChopTypesOnMap>Срубить выбранные виды на карте ({0})</KAU_ChopTypesOnMap>
     <KAU_ChopEverythingOnMap>Срубить все деревья на карте ({0})</KAU_ChopEverythingOnMap>
+    <KAU_HarvestGrownEverythingOnMap>Собрать все зрелые растения на карте ({0})</KAU_HarvestGrownEverythingOnMap>
+    <KAU_ChopGrownEverythingOnMap>Срубить все зрелые деревья на карте ({0})</KAU_ChopGrownEverythingOnMap>
     <KAU_CutTypesOnScreen>Срезать выбранные виды на экране ({0})</KAU_CutTypesOnScreen>
     <KAU_CutTypesOnMap>Срезать выбранные виды на карте ({0})</KAU_CutTypesOnMap>
     <KAU_ShiftClickTip>Shift + щелчок: выбрать соответствующий инструмент для выделения области.</KAU_ShiftClickTip>
