@@ -13,14 +13,16 @@ namespace KeyzAllowUtilities;
 /// Pick Up And Haul compatibility, found by reflection so no hard reference is needed.
 ///
 /// Works with every PUAH variant that keeps the <c>PickUpAndHaul</c> type names: the original
-/// (Mehni.PickUpAndHaul, a 1.6 build that 1.7 players run as a fallback) and
-/// "Pick Up and Haul - Continued" (Zzyxzz.PickUpAndHaulReworked, 1.6 and 1.7).
+/// (Mehni.PickUpAndHaul, a 1.6 build that 1.7 players run as a fallback),
+/// "Pick Up and Haul - Continued" (Zzyxzz.PickUpAndHaulReworked, 1.6 and 1.7) and
+/// "Pick Up And Haul - Continued" (Memegoddess.PickUpAndHaul, 1.6 and 1.7).
 ///
 /// Three parts:
 /// 1. Urgent haul jobs are built by PUAH's WorkGiver, so pawns fill their inventory.
 /// 2. PUAH's "haul urgently" designation is pointed at ours. PUAH only knows Allow Tool's
 ///    designation; without this, Continued's HasOtherDesignation treats ours as foreign and
-///    falls back to a single-item vanilla haul.
+///    falls back to a single-item vanilla haul. Older builds keep it in a field we can set;
+///    the Memegoddess 1.7 build reads a get-only property, so its call is replaced instead.
 /// 3. PUAH limits extra pickups to urgent items only when Allow Tool is active. A transpiler
 ///    swaps that check for ours. Setting the get-only property's backing field is not an option:
 ///    1.7 runs on CoreCLR, which refuses writes to an initonly static once its type is loaded.
@@ -30,12 +32,17 @@ public static class PuahCompat
 {
     private const string WorkGiverTypeName = "PickUpAndHaul.WorkGiver_HaulToInventory";
     private const string DesignationDefOfTypeName = "PickUpAndHaul.PickUpAndHaulDesignationDefOf";
+    private const string DesignationDefsTypeName = "PickUpAndHaul.DesignationDefs";
     private const string CompatCheckTypeName = "PickUpAndHaul.ModCompatibilityCheck";
 
     private static MethodInfo allowToolIsActiveGetter;
     private static bool allowToolWasActive;
     private static bool urgentDesignationIsOurs;
     private static int replacedCalls;
+
+    /// <summary>PUAH's get-only urgent designation, when it has one and it is empty.</summary>
+    private static MethodInfo emptyUrgentGetter;
+    private static int replacedUrgentGetters;
 
     static PuahCompat()
     {
@@ -96,6 +103,18 @@ public static class PuahCompat
     /// </summary>
     private static bool PointUrgentDesignationAtOurs()
     {
+        // Builds with this property ignore the old field, so check it first.
+        Type designationDefs = AccessTools.TypeByName(DesignationDefsTypeName);
+        MethodInfo getter = designationDefs == null ? null : AccessTools.PropertyGetter(designationDefs, "HaulUrgentlyDesignation");
+        if (getter != null)
+        {
+            if (getter.Invoke(null, null) is DesignationDef existing)
+                return existing == KeyzAllowUtilitesDefOf.KAU_HaulUrgentlyDesignation;
+
+            emptyUrgentGetter = getter; // JobOnThingTranspiler replaces the call
+            return true;
+        }
+
         FieldInfo field = AccessTools.Field(AccessTools.TypeByName(DesignationDefOfTypeName), "haulUrgently");
         if (field == null || field.IsInitOnly || field.FieldType != typeof(DesignationDef))
         {
@@ -119,6 +138,7 @@ public static class PuahCompat
         if (allowToolIsActiveGetter == null || jobOnThing == null)
         {
             ModLog.Warn("Pick Up And Haul urgent-only check not found; it may pick up non-urgent items too");
+            urgentDesignationIsOurs &= emptyUrgentGetter == null;
             return;
         }
 
@@ -129,19 +149,37 @@ public static class PuahCompat
 
         if (replacedCalls != 1)
             ModLog.Warn($"Expected 1 Allow Tool check in Pick Up And Haul's JobOnThing, replaced {replacedCalls}");
+
+        if (emptyUrgentGetter != null && replacedUrgentGetters == 0)
+        {
+            urgentDesignationIsOurs = false;
+            ModLog.Warn("Pick Up And Haul does not read its urgent designation where expected; it may pick up non-urgent items too");
+        }
     }
 
-    /// <summary>Replaces PUAH's "is Allow Tool active" check with <see cref="UrgentOnlyEnabled"/>.</summary>
+    /// <summary>
+    /// Replaces PUAH's "is Allow Tool active" check with <see cref="UrgentOnlyEnabled"/>, and its
+    /// empty urgent designation, if it is a property, with <see cref="UrgentDesignation"/>.
+    /// </summary>
     private static IEnumerable<CodeInstruction> JobOnThingTranspiler(IEnumerable<CodeInstruction> instructions)
     {
         MethodInfo replacement = AccessTools.Method(typeof(PuahCompat), nameof(UrgentOnlyEnabled));
+        MethodInfo urgentReplacement = AccessTools.Method(typeof(PuahCompat), nameof(UrgentDesignation));
         replacedCalls = 0;
+        replacedUrgentGetters = 0;
         foreach (CodeInstruction instruction in instructions)
         {
             if (instruction.Calls(allowToolIsActiveGetter))
             {
                 replacedCalls++;
                 yield return new CodeInstruction(OpCodes.Call, replacement).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
+                continue;
+            }
+
+            if (emptyUrgentGetter != null && instruction.Calls(emptyUrgentGetter))
+            {
+                replacedUrgentGetters++;
+                yield return new CodeInstruction(OpCodes.Call, urgentReplacement).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
                 continue;
             }
 
@@ -154,4 +192,7 @@ public static class PuahCompat
     /// PUAH's own behaviour for Allow Tool users).
     /// </summary>
     public static bool UrgentOnlyEnabled() => allowToolWasActive || urgentDesignationIsOurs;
+
+    /// <summary>Our urgent designation, for PUAH builds that read theirs from a property.</summary>
+    public static DesignationDef UrgentDesignation() => KeyzAllowUtilitesDefOf.KAU_HaulUrgentlyDesignation;
 }
