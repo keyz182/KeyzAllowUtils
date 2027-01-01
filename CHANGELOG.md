@@ -10,6 +10,15 @@
 - **(version)** v1.11.0 - ([506bb39](https://github.com/keyz182/KeyzAllowUtils/commit/506bb3907c0eea17c82897fe8485ffb0f12e105a)) - github-actions[bot]
 
 - - -
+## [v1.11.1](https://github.com/keyz182/KeyzAllowUtils/compare/0fd492ecbd6a1853bea270bee401a87858925ed6..v1.11.1) - 2027-01-01
+#### Bug Fixes
+- urgent trips skip non-urgent items with Pick Up And Haul - Continued - ([e2f84dc](https://github.com/keyz182/KeyzAllowUtils/commit/e2f84dcac99936dec236691681ee7c76c1e117b2)) - [@keyz182](https://github.com/keyz182)
+- urgent chunks fill the inventory with Pick Up And Haul - ([a668cc6](https://github.com/keyz182/KeyzAllowUtils/commit/a668cc6757c548b5e1b12e5eee62d951da4bb184)) - [@keyz182](https://github.com/keyz182)
+#### Documentation
+- update changelog for v1.11.0 - ([0fd492e](https://github.com/keyz182/KeyzAllowUtils/commit/0fd492ecbd6a1853bea270bee401a87858925ed6)) - github-actions[bot]
+
+- - -
+
 
 ## [v1.10.0](https://github.com/keyz182/KeyzAllowUtils/compare/v1.9.0..v1.10.0) - 2026-12-29
 #### Bug Fixes
