@@ -62,8 +62,7 @@ public class Alert_NoStorage : Alert
                     AddIfNoStorage(t, destinations);
             }
 
-            // listerHaulables leaves out chunks unless they carry the vanilla Haul designation,
-            // which Haul Urgently does not add (issue #24), so check urgent items directly.
+            // Urgent items count on every map, but the loop above only covers home maps.
             foreach (Designation des in map.designationManager
                          .SpawnedDesignationsOfDef(KeyzAllowUtilitesDefOf.KAU_HaulUrgentlyDesignation))
             {

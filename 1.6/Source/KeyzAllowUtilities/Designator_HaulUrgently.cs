@@ -74,9 +74,9 @@ public class Designator_HaulUrgently : Designator
 
         designationManager.AddDesignation(new Designation((LocalTargetInfo) t, Designation));
 
-        // Note: we deliberately do NOT add DesignationDefOf.Haul here. Items that are
-        // EverHaulable && !IsInValidBestStorage() are already tracked by ListerHaulables
-        // via the spawn path, so vanilla WorkGiver_HaulGeneral / PUAH already see them.
+        // Note: we deliberately do NOT add DesignationDefOf.Haul here. Always-haulable items
+        // are already tracked by ListerHaulables via the spawn path, and ListerHaulables_Patches
+        // lists urgent chunks, so vanilla WorkGiver_HaulGeneral / PUAH already see them.
         // Adding the vanilla Haul designation caused issue #24: when the player clicked the
         // vanilla "Cancel" gizmo, Designator_Cancel stripped the Haul designation, which
         // routed through ListerHaulables.HaulDesignationRemoved and dropped the thing from
